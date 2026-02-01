@@ -1,0 +1,1010 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Comparador Completo - Compra de Imóvel</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 28px;
+            margin-bottom: 10px;
+        }
+
+        .header p {
+            opacity: 0.9;
+            font-size: 16px;
+        }
+
+        .content {
+            display: grid;
+            grid-template-columns: 420px 1fr;
+            gap: 0;
+        }
+
+        .sidebar {
+            background: #f8f9fa;
+            padding: 30px;
+            border-right: 1px solid #e0e0e0;
+            max-height: calc(100vh - 200px);
+            overflow-y: auto;
+        }
+
+        .main {
+            padding: 30px;
+            max-height: calc(100vh - 200px);
+            overflow-y: auto;
+        }
+
+        .section {
+            background: white;
+            padding: 20px;
+            border-radius: 12px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+        }
+
+        .section h2 {
+            font-size: 18px;
+            color: #667eea;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .input-group {
+            margin-bottom: 15px;
+        }
+
+        .input-group label {
+            display: block;
+            font-size: 13px;
+            font-weight: 600;
+            color: #555;
+            margin-bottom: 6px;
+        }
+
+        .input-group input,
+        .input-group select {
+            width: 100%;
+            padding: 10px 12px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 14px;
+            transition: all 0.3s;
+        }
+
+        .input-group input:focus,
+        .input-group select:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        .input-group small {
+            display: block;
+            margin-top: 4px;
+            font-size: 11px;
+            color: #888;
+        }
+
+        .result-card {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 25px;
+            border-radius: 12px;
+            margin-bottom: 20px;
+        }
+
+        .result-card h3 {
+            font-size: 16px;
+            opacity: 0.9;
+            margin-bottom: 8px;
+        }
+
+        .result-card .value {
+            font-size: 32px;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+
+        .result-card .subtitle {
+            font-size: 14px;
+            opacity: 0.8;
+        }
+
+        .comparison-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .comparison-item {
+            background: #f8f9fa;
+            padding: 25px;
+            border-radius: 12px;
+            border: 3px solid #e0e0e0;
+        }
+
+        .comparison-item.winner {
+            border-color: #10b981;
+            background: #ecfdf5;
+        }
+
+        .comparison-item h4 {
+            font-size: 16px;
+            color: #667eea;
+            margin-bottom: 15px;
+            font-weight: 700;
+        }
+
+        .comparison-item .main-metric {
+            font-size: 28px;
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 8px;
+        }
+
+        .comparison-item .main-label {
+            font-size: 13px;
+            color: #666;
+            margin-bottom: 15px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid #e0e0e0;
+        }
+
+        .detail-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 8px 0;
+            font-size: 13px;
+            border-bottom: 1px solid #e0e0e0;
+        }
+
+        .detail-row:last-child {
+            border-bottom: none;
+        }
+
+        .detail-row .label {
+            color: #666;
+        }
+
+        .detail-row .value {
+            font-weight: 600;
+            color: #333;
+        }
+
+        .winner-badge {
+            display: inline-block;
+            background: #10b981;
+            color: white;
+            padding: 6px 16px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: 600;
+            margin-top: 12px;
+        }
+
+        .info-box {
+            background: #fff3cd;
+            border-left: 4px solid #ffc107;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            font-size: 13px;
+            line-height: 1.6;
+        }
+
+        .calc-button {
+            width: 100%;
+            padding: 15px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            margin-top: 10px;
+            transition: transform 0.2s;
+        }
+
+        .calc-button:hover {
+            transform: translateY(-2px);
+        }
+
+        .calc-button:active {
+            transform: translateY(0);
+        }
+
+        .highlight-box {
+            background: #e0e7ff;
+            border-left: 4px solid #667eea;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            font-size: 13px;
+        }
+
+        .highlight-box strong {
+            color: #667eea;
+        }
+
+        @media (max-width: 1024px) {
+            .content {
+                grid-template-columns: 1fr;
+            }
+            
+            .sidebar {
+                max-height: none;
+                border-right: none;
+                border-bottom: 1px solid #e0e0e0;
+            }
+
+            .comparison-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🏠 Comparador Completo de Compra de Imóvel</h1>
+            <p>Financiar agora ou investir e comprar à vista depois? Descubra a melhor estratégia!</p>
+        </div>
+
+        <div class="content">
+            <div class="sidebar">
+                <div class="section">
+                    <h2>💰 Situação Atual</h2>
+                    <div class="input-group">
+                        <label>Valor do Imóvel Hoje (R$)</label>
+                        <input type="text" id="valorImovel" class="input-moeda" value="500.000,00">
+                    </div>
+                    <div class="input-group">
+                        <label>Entrada Disponível (R$)</label>
+                        <input type="text" id="entrada" class="input-moeda" value="100.000,00">
+                    </div>
+                    <div class="input-group">
+                        <label>Aporte Mensal Disponível (R$)</label>
+                        <input type="text" id="aporteMensal" class="input-moeda" value="20.000,00">
+                        <small>Quanto você consegue destinar por mês</small>
+                    </div>
+                    <div class="input-group">
+                        <label>Aluguel Atual (R$)</label>
+                        <input type="text" id="aluguel" class="input-moeda" value="3.000,00">
+                        <small>Quanto você paga de aluguel hoje</small>
+                    </div>
+                    <div class="input-group">
+                        <label>Prazo para Comprar (anos)</label>
+                        <input type="number" id="prazoCompra" class="input-decimal" value="2.00" step="0.5" min="0.5" max="10">
+                        <small>Em quanto tempo você quer/precisa comprar</small>
+                    </div>
+                    <div class="input-group">
+                        <label>Valorização do Imóvel (% ao ano)</label>
+                        <input type="number" id="valorizacao" class="input-decimal" value="5.00" step="0.5">
+                        <small>Estimativa de valorização anual</small>
+                    </div>
+                </div>
+
+                <div class="section">
+                    <h2>💸 Custos Extras</h2>
+                    <div class="input-group">
+                        <label>ITBI (R$)</label>
+                        <input type="text" id="itbi" class="input-moeda" value="15.000,00">
+                        <small>Imposto de transmissão (~3% do imóvel)</small>
+                    </div>
+                    <div class="input-group">
+                        <label>Cartório (R$)</label>
+                        <input type="text" id="cartorio" class="input-moeda" value="5.000,00">
+                        <small>Registro do imóvel (~1% do imóvel)</small>
+                    </div>
+                    <div class="input-group">
+                        <label>Marcenaria/Móveis (R$)</label>
+                        <input type="text" id="marcenaria" class="input-moeda" value="50.000,00">
+                        <small>Opcional - pode financiar ou pagar depois</small>
+                    </div>
+                    <div class="input-group">
+                        <label>Pagar marcenaria:</label>
+                        <select id="pagarMarcenaria">
+                            <option value="vista">À vista (na entrada)</option>
+                            <option value="depois">Depois (não entra na conta)</option>
+                            <option value="financiar">Financiar junto</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="section">
+                    <h2>🏦 Cenário: Financiamento</h2>
+                    <div class="input-group">
+                        <label>Sistema de Amortização</label>
+                        <select id="sistemaAmortizacao">
+                            <option value="sac">SAC (parcela decrescente)</option>
+                            <option value="price">PRICE (parcela fixa)</option>
+                        </select>
+                    </div>
+                    <div class="input-group">
+                        <label>Taxa de Juros (% ao ano)</label>
+                        <input type="number" id="taxaJuros" class="input-decimal" value="10.50" step="0.1">
+                    </div>
+                    <div class="input-group">
+                        <label>Prazo (anos)</label>
+                        <input type="number" id="prazo" value="30" step="1" min="1" max="35">
+                    </div>
+                </div>
+
+                <div class="section">
+                    <h2>📈 Cenário: Investimento</h2>
+                    <div class="input-group">
+                        <label>Tipo de Investimento</label>
+                        <select id="tipoInvestimento">
+                            <option value="cdb">CDB 100% CDI</option>
+                            <option value="tesouro">Tesouro Selic</option>
+                            <option value="custom">Personalizado</option>
+                        </select>
+                    </div>
+                    <div class="input-group">
+                        <label>Rentabilidade (% ao ano)</label>
+                        <input type="number" id="rentabilidade" class="input-decimal" value="12.65" step="0.1">
+                    </div>
+                    <div class="input-group">
+                        <label>Imposto de Renda (%)</label>
+                        <input type="number" id="ir" class="input-decimal" value="15.00" step="0.1">
+                        <small>Alíquota sobre o rendimento</small>
+                    </div>
+                </div>
+
+                <button class="calc-button" onclick="calcular()">
+                    🔄 Calcular Comparação
+                </button>
+            </div>
+
+            <div class="main">
+                <div class="info-box">
+                    💡 <strong>Como funciona:</strong> Vou comparar duas estratégias - financiar o imóvel agora OU investir seu dinheiro até poder comprar à vista. Considerando aluguel, valorização do imóvel e seus aportes mensais!
+                </div>
+
+                <div id="results"></div>
+                <div id="resumoContent"></div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let charts = {};
+
+        function formatMoeda(valor) {
+            return new Intl.NumberFormat('pt-BR', {
+                style: 'currency',
+                currency: 'BRL',
+                minimumFractionDigits: 2,
+                maximumFractionDigits: 2
+            }).format(valor);
+        }
+
+        function formatMoedaPreciso(valor) {
+            return new Intl.NumberFormat('pt-BR', {
+                style: 'currency',
+                currency: 'BRL'
+            }).format(valor);
+        }
+
+        // Formatar input como moeda
+        function formatarInputMoeda(valor) {
+            // Remove tudo que não é número
+            let numero = valor.replace(/\D/g, '');
+            
+            // Converte para número
+            numero = parseFloat(numero) / 100;
+            
+            // Formata como moeda brasileira
+            return numero.toLocaleString('pt-BR', {
+                minimumFractionDigits: 2,
+                maximumFractionDigits: 2
+            });
+        }
+
+        // Converter valor formatado para número
+        function valorParaNumero(valorFormatado) {
+            if (!valorFormatado) return 0;
+            return parseFloat(valorFormatado.replace(/\./g, '').replace(',', '.')) || 0;
+        }
+
+        // Aplicar máscara de moeda em inputs
+        function aplicarMascaraMoeda(input) {
+            input.addEventListener('input', function(e) {
+                let valor = e.target.value;
+                e.target.value = formatarInputMoeda(valor);
+            });
+
+            input.addEventListener('focus', function(e) {
+                // Selecionar tudo ao focar
+                setTimeout(() => e.target.select(), 0);
+            });
+        }
+
+        // Formatar porcentagem
+        function formatarInputPorcentagem(input) {
+            input.addEventListener('blur', function(e) {
+                let valor = parseFloat(e.target.value);
+                if (!isNaN(valor)) {
+                    e.target.value = valor.toFixed(2);
+                }
+            });
+        }
+
+        function calcularFinanciamento(valorFinanciado, taxaAnual, prazoAnos, sistema, aporteMensal, aluguel) {
+            const taxaMensal = Math.pow(1 + taxaAnual / 100, 1/12) - 1;
+            const meses = prazoAnos * 12;
+            let parcelas = [];
+            let saldo = valorFinanciado;
+            let totalPago = 0;
+            let investimentoParalelo = 0;
+            let evolucaoPatrimonio = [];
+            let custosAcumulados = [];
+            let custoTotal = 0;
+
+            if (sistema === 'price') {
+                const pmt = valorFinanciado * (taxaMensal * Math.pow(1 + taxaMensal, meses)) / (Math.pow(1 + taxaMensal, meses) - 1);
+                
+                for (let i = 1; i <= meses; i++) {
+                    const juros = saldo * taxaMensal;
+                    const amortizacao = pmt - juros;
+                    saldo -= amortizacao;
+                    totalPago += pmt;
+                    
+                    // Investir a diferença se sobrar dinheiro
+                    const sobra = aporteMensal - pmt;
+                    if (sobra > 0) {
+                        investimentoParalelo = investimentoParalelo * (1 + taxaMensal) + sobra;
+                    }
+                    
+                    custoTotal += pmt;
+                    
+                    parcelas.push({
+                        mes: i,
+                        parcela: pmt,
+                        juros: juros,
+                        amortizacao: amortizacao,
+                        saldo: Math.max(0, saldo),
+                        investimento: investimentoParalelo,
+                        sobra: sobra
+                    });
+                    
+                    custosAcumulados.push(custoTotal);
+                }
+            } else { // SAC
+                const amortizacao = valorFinanciado / meses;
+                
+                for (let i = 1; i <= meses; i++) {
+                    const juros = saldo * taxaMensal;
+                    const parcela = amortizacao + juros;
+                    saldo -= amortizacao;
+                    totalPago += parcela;
+                    
+                    // Investir a diferença se sobrar dinheiro
+                    const sobra = aporteMensal - parcela;
+                    if (sobra > 0) {
+                        investimentoParalelo = investimentoParalelo * (1 + taxaMensal) + sobra;
+                    }
+                    
+                    custoTotal += parcela;
+                    
+                    parcelas.push({
+                        mes: i,
+                        parcela: parcela,
+                        juros: juros,
+                        amortizacao: amortizacao,
+                        saldo: Math.max(0, saldo),
+                        investimento: investimentoParalelo,
+                        sobra: sobra
+                    });
+                    
+                    custosAcumulados.push(custoTotal);
+                }
+            }
+
+            return {
+                parcelas: parcelas,
+                totalPago: totalPago,
+                totalJuros: totalPago - valorFinanciado,
+                primeiraParcela: parcelas[0].parcela,
+                ultimaParcela: parcelas[parcelas.length - 1].parcela,
+                investimentoParalelo: investimentoParalelo,
+                custosAcumulados: custosAcumulados,
+                mesesParaQuitar: meses
+            };
+        }
+
+        function calcularInvestimento(entrada, aporteMensal, taxaAnual, ir, aluguel, valorImovelInicial, valorizacaoAnual) {
+            const taxaMensal = Math.pow(1 + taxaAnual / 100, 1/12) - 1;
+            const valorizacaoMensal = Math.pow(1 + valorizacaoAnual / 100, 1/12) - 1;
+            
+            let saldo = entrada;
+            let evolucao = [entrada];
+            let totalAportado = entrada;
+            let totalAluguelPago = 0;
+            let valorImovelAtual = valorImovelInicial;
+            let custosAcumulados = [0];
+            let mes = 0;
+            
+            // Investir até alcançar o valor do imóvel
+            while (saldo < valorImovelAtual && mes < 600) { // Limite de 50 anos
+                mes++;
+                
+                // Valorização do imóvel
+                valorImovelAtual = valorImovelAtual * (1 + valorizacaoMensal);
+                
+                // Investimento cresce + novo aporte (descontando aluguel)
+                const aporteEfetivo = aporteMensal - aluguel;
+                saldo = saldo * (1 + taxaMensal) + aporteEfetivo;
+                
+                totalAportado += aporteMensal;
+                totalAluguelPago += aluguel;
+                
+                evolucao.push(saldo);
+                custosAcumulados.push(totalAluguelPago);
+            }
+
+            const rendimentoBruto = saldo - (totalAportado - totalAluguelPago);
+            const impostoDevido = rendimentoBruto * (ir / 100);
+            const saldoLiquido = saldo - impostoDevido;
+            
+            // Após comprar o imóvel, o que sobra vira patrimônio extra
+            const sobraAposCompra = saldoLiquido - valorImovelAtual;
+
+            return {
+                saldoFinal: saldo,
+                saldoLiquido: saldoLiquido,
+                totalAportado: totalAportado,
+                totalAluguelPago: totalAluguelPago,
+                rendimentoBruto: rendimentoBruto,
+                impostoDevido: impostoDevido,
+                evolucao: evolucao,
+                mesesAteCompra: mes,
+                valorImovelNaCompra: valorImovelAtual,
+                sobraAposCompra: sobraAposCompra,
+                custosAcumulados: custosAcumulados,
+                aporteEfetivo: aporteMensal - aluguel
+            };
+        }
+
+        function calcularInvestimentoPrazoFixo(entrada, aporteMensal, taxaAnual, ir, aluguel, valorImovelInicial, valorizacaoAnual, prazoAnos, custosObrigatorios = 0) {
+            const taxaMensal = Math.pow(1 + taxaAnual / 100, 1/12) - 1;
+            const valorizacaoMensal = Math.pow(1 + valorizacaoAnual / 100, 1/12) - 1;
+            const mesesPrazo = Math.round(prazoAnos * 12);
+            
+            let saldo = entrada;
+            let evolucao = [entrada];
+            let totalAportado = entrada;
+            let totalAluguelPago = 0;
+            let valorImovelAtual = valorImovelInicial;
+            let custosAcumulados = [0];
+            
+            // Investir pelo prazo fixo
+            for (let mes = 1; mes <= mesesPrazo; mes++) {
+                // Valorização do imóvel
+                valorImovelAtual = valorImovelAtual * (1 + valorizacaoMensal);
+                
+                // Investimento cresce + novo aporte (descontando aluguel)
+                const aporteEfetivo = aporteMensal - aluguel;
+                saldo = saldo * (1 + taxaMensal) + aporteEfetivo;
+                
+                totalAportado += aporteMensal;
+                totalAluguelPago += aluguel;
+                
+                evolucao.push(saldo);
+                custosAcumulados.push(totalAluguelPago);
+            }
+
+            const rendimentoBruto = saldo - (totalAportado - totalAluguelPago);
+            const impostoDevido = rendimentoBruto * (ir / 100);
+            const saldoLiquido = saldo - impostoDevido;
+            
+            // Total necessário para comprar = imóvel + custos obrigatórios (ITBI + Cartório)
+            const totalNecessario = valorImovelAtual + custosObrigatorios;
+            
+            // Verificar se conseguiu juntar o suficiente
+            const conseguiuComprar = saldoLiquido >= totalNecessario;
+            const faltante = conseguiuComprar ? 0 : totalNecessario - saldoLiquido;
+            const sobra = conseguiuComprar ? saldoLiquido - totalNecessario : 0;
+            
+            // Patrimônio final
+            let patrimonioFinal;
+            if (conseguiuComprar) {
+                patrimonioFinal = valorImovelAtual + sobra;
+            } else {
+                // Só tem o investimento acumulado
+                patrimonioFinal = saldoLiquido;
+            }
+
+            return {
+                saldoFinal: saldo,
+                saldoLiquido: saldoLiquido,
+                totalAportado: totalAportado,
+                totalAluguelPago: totalAluguelPago,
+                rendimentoBruto: rendimentoBruto,
+                impostoDevido: impostoDevido,
+                evolucao: evolucao,
+                valorImovelNoPrazo: valorImovelAtual,
+                conseguiuComprar: conseguiuComprar,
+                faltante: faltante,
+                sobra: sobra,
+                custosAcumulados: custosAcumulados,
+                aporteEfetivo: aporteMensal - aluguel,
+                patrimonioFinal: patrimonioFinal,
+                prazoMeses: mesesPrazo,
+                totalNecessario: totalNecessario
+            };
+        }
+
+        function calcular() {
+            const valorImovel = valorParaNumero(document.getElementById('valorImovel').value);
+            const entrada = valorParaNumero(document.getElementById('entrada').value);
+            const aporteMensal = valorParaNumero(document.getElementById('aporteMensal').value);
+            const aluguel = valorParaNumero(document.getElementById('aluguel').value);
+            const prazoCompra = parseFloat(document.getElementById('prazoCompra').value);
+            const valorizacao = parseFloat(document.getElementById('valorizacao').value);
+            const sistemaAmortizacao = document.getElementById('sistemaAmortizacao').value;
+            const taxaJuros = parseFloat(document.getElementById('taxaJuros').value);
+            const prazo = parseInt(document.getElementById('prazo').value);
+            const rentabilidade = parseFloat(document.getElementById('rentabilidade').value);
+            const ir = parseFloat(document.getElementById('ir').value);
+            
+            // Custos extras
+            const itbi = valorParaNumero(document.getElementById('itbi').value);
+            const cartorio = valorParaNumero(document.getElementById('cartorio').value);
+            const marcenaria = valorParaNumero(document.getElementById('marcenaria').value);
+            const pagarMarcenaria = document.getElementById('pagarMarcenaria').value;
+            
+            // Custos obrigatórios à vista (ITBI + Cartório)
+            const custosObrigatorios = itbi + cartorio;
+            
+            // Custos totais na entrada
+            let custosTotaisEntrada = custosObrigatorios;
+            if (pagarMarcenaria === 'vista') {
+                custosTotaisEntrada += marcenaria;
+            }
+            
+            // Valor a financiar
+            let valorFinanciado = valorImovel - entrada;
+            if (pagarMarcenaria === 'financiar') {
+                valorFinanciado += marcenaria;
+            }
+
+            const mesesPrazoCompra = Math.round(prazoCompra * 12);
+
+            // Calcular cenário de financiamento
+            const financiamento = calcularFinanciamento(valorFinanciado, taxaJuros, prazo, sistemaAmortizacao, aporteMensal, aluguel);
+            
+            // Patrimônio no prazo definido (financiamento)
+            const imovelValorizadoFinanc = valorImovel * Math.pow(1 + valorizacao/100, prazoCompra);
+            const mesAnalise = Math.min(mesesPrazoCompra, financiamento.parcelas.length);
+            const dividaRestante = mesAnalise < financiamento.parcelas.length ? financiamento.parcelas[mesAnalise - 1].saldo : 0;
+            const investimentoParaleloFinanc = mesAnalise <= financiamento.parcelas.length ? financiamento.parcelas[mesAnalise - 1].investimento : financiamento.investimentoParalelo;
+            const patrimonioFinanc = imovelValorizadoFinanc - dividaRestante + investimentoParaleloFinanc;
+            const custoTotalFinanc = financiamento.custosAcumulados[mesAnalise - 1] || 0;
+
+            // Calcular cenário de investimento (prazo fixo)
+            const investimento = calcularInvestimentoPrazoFixo(entrada, aporteMensal, rentabilidade, ir, aluguel, valorImovel, valorizacao, prazoCompra, custosObrigatorios);
+            
+            // Se não juntou o suficiente, calcular financiamento do faltante
+            let financiamentoFaltante = null;
+            if (!investimento.conseguiuComprar) {
+                const faltante = investimento.faltante + custosObrigatorios; // faltante + custos obrigatórios
+                financiamentoFaltante = calcularFinanciamento(faltante, taxaJuros, prazo, sistemaAmortizacao, aporteMensal, aluguel);
+            }
+            
+            // Determinar melhor opção baseado no patrimônio no prazo definido
+            const diferencaPatrimonio = investimento.patrimonioFinal - patrimonioFinanc;
+            const melhorOpcao = diferencaPatrimonio > 0 ? 'investimento' : 'financiamento';
+
+            // Renderizar resultados
+            renderResults({
+                valorImovel,
+                entrada,
+                aporteMensal,
+                aluguel,
+                prazoCompra,
+                financiamento,
+                investimento,
+                patrimonioFinanc,
+                custoTotalFinanc,
+                melhorOpcao,
+                diferencaPatrimonio,
+                imovelValorizadoFinanc,
+                dividaRestante,
+                investimentoParaleloFinanc,
+                prazo,
+                sistemaAmortizacao,
+                mesAnalise,
+                custosExtras: {
+                    itbi,
+                    cartorio,
+                    marcenaria,
+                    pagarMarcenaria,
+                    custosObrigatorios,
+                    custosTotaisEntrada
+                },
+                financiamentoFaltante
+            });
+        }
+
+        function renderResults(data) {
+            const {
+                valorImovel,
+                entrada,
+                aporteMensal,
+                aluguel,
+                prazoCompra,
+                financiamento,
+                investimento,
+                patrimonioFinanc,
+                custoTotalFinanc,
+                melhorOpcao,
+                diferencaPatrimonio,
+                imovelValorizadoFinanc,
+                dividaRestante,
+                investimentoParaleloFinanc,
+                prazo,
+                sistemaAmortizacao,
+                mesAnalise,
+                custosExtras,
+                financiamentoFaltante
+            } = data;
+
+            const aluguelPagoFinanc = 0; // Não paga aluguel ao financiar
+            const totalPagoFinanc = custoTotalFinanc + entrada + custosExtras.custosTotaisEntrada;
+
+            const html = `
+                <div class="result-card">
+                    <h3>🏆 Melhor Estratégia (em ${prazoCompra} anos)</h3>
+                    <div class="value">${melhorOpcao === 'investimento' ? '📈 Investir' : '🏦 Financiar'}</div>
+                    <div class="subtitle">
+                        ${melhorOpcao === 'investimento' 
+                            ? `Patrimônio ${formatMoeda(Math.abs(diferencaPatrimonio))} maior`
+                            : `Patrimônio ${formatMoeda(Math.abs(diferencaPatrimonio))} maior`
+                        }
+                    </div>
+                </div>
+
+                <div class="comparison-grid">
+                    <div class="comparison-item ${melhorOpcao === 'financiamento' ? 'winner' : ''}">
+                        <h4>🏦 Cenário: Financiamento</h4>
+                        <div class="main-metric">${formatMoeda(patrimonioFinanc)}</div>
+                        <div class="main-label">Patrimônio em ${prazoCompra} anos</div>
+                        
+                        <div class="detail-row">
+                            <span class="label">Imóvel valorizado</span>
+                            <span class="value">${formatMoeda(imovelValorizadoFinanc)}</span>
+                        </div>
+                        <div class="detail-row" style="background: #fee2e2; padding: 10px; margin: 8px -10px; border-radius: 6px; border-left: 4px solid #ef4444;">
+                            <span class="label" style="color: #991b1b; font-weight: 700;">⚠️ Dívida restante</span>
+                            <span class="value" style="color: #dc2626; font-weight: 700; font-size: 15px;">${formatMoeda(dividaRestante)}</span>
+                        </div>
+                        <div class="detail-row">
+                            <span class="label">Investimento paralelo</span>
+                            <span class="value">${formatMoeda(investimentoParaleloFinanc)}</span>
+                        </div>
+                        <div class="detail-row">
+                            <span class="label">ITBI + Cartório</span>
+                            <span class="value">${formatMoeda(custosExtras.custosObrigatorios)}</span>
+                        </div>
+                        ${custosExtras.pagarMarcenaria === 'vista' || custosExtras.pagarMarcenaria === 'financiar' ? `
+                        <div class="detail-row">
+                            <span class="label">Marcenaria ${custosExtras.pagarMarcenaria === 'financiar' ? '(financiada)' : '(à vista)'}</span>
+                            <span class="value">${formatMoeda(custosExtras.marcenaria)}</span>
+                        </div>
+                        ` : ''}
+                        <div class="detail-row">
+                            <span class="label">Sistema</span>
+                            <span class="value">${sistemaAmortizacao.toUpperCase()}</span>
+                        </div>
+                        <div class="detail-row">
+                            <span class="label">1ª parcela</span>
+                            <span class="value">${formatMoeda(financiamento.primeiraParcela)}</span>
+                        </div>
+                        <div class="detail-row">
+                            <span class="label">Parcela no ano ${prazoCompra}</span>
+                            <span class="value">${formatMoeda(financiamento.parcelas[mesAnalise - 1].parcela)}</span>
+                        </div>
+                        <div class="detail-row">
+                            <span class="label">Total pago (${prazoCompra} anos)</span>
+                            <span class="value">${formatMoeda(totalPagoFinanc)}</span>
+                        </div>
+                        <div class="detail-row">
+                            <span class="label">Economia aluguel</span>
+                            <span class="value">${formatMoeda(aluguel * mesAnalise)}</span>
+                        </div>
+                        
+                        ${melhorOpcao === 'financiamento' ? '<div class="winner-badge">✓ Melhor Opção</div>' : ''}
+                    </div>
+
+                    <div class="comparison-item ${melhorOpcao === 'investimento' ? 'winner' : ''}">
+                        <h4>📈 Cenário: Investimento</h4>
+                        <div class="main-metric">${formatMoeda(investimento.patrimonioFinal)}</div>
+                        <div class="main-label">Patrimônio em ${prazoCompra} anos</div>
+                        
+                        ${investimento.conseguiuComprar ? `
+                        <div class="detail-row">
+                            <span class="label">✅ Conseguiu comprar!</span>
+                            <span class="value"></span>
+                        </div>
+                        <div class="detail-row">
+                            <span class="label">Imóvel (valorizado)</span>
+                            <span class="value">${formatMoeda(investimento.valorImovelNoPrazo)}</span>
+                        </div>
+                        <div class="detail-row">
+                            <span class="label">Custos obrigatórios</span>
+                            <span class="value">${formatMoeda(custosExtras.custosObrigatorios)}</span>
+                        </div>
+                        <div class="detail-row">
+                            <span class="label">Sobra após compra</span>
+                            <span class="value">${formatMoeda(investimento.sobra)}</span>
+                        </div>
+                        ` : `
+                        <div class="detail-row">
+                            <span class="label">⚠️ Não juntou o suficiente</span>
+                            <span class="value"></span>
+                        </div>
+                        <div class="detail-row">
+                            <span class="label">Valor do imóvel</span>
+                            <span class="value">${formatMoeda(investimento.valorImovelNoPrazo)}</span>
+                        </div>
+                        <div class="detail-row">
+                            <span class="label">Custos obrigatórios</span>
+                            <span class="value">${formatMoeda(custosExtras.custosObrigatorios)}</span>
+                        </div>
+                        <div class="detail-row">
+                            <span class="label">Total necessário</span>
+                            <span class="value">${formatMoeda(investimento.totalNecessario)}</span>
+                        </div>
+                        <div class="detail-row">
+                            <span class="label">Valor juntado</span>
+                            <span class="value">${formatMoeda(investimento.saldoLiquido)}</span>
+                        </div>
+                        <div class="detail-row" style="background: #fee2e2; padding: 10px; margin: 8px -10px; border-radius: 6px; border-left: 4px solid #f59e0b;">
+                            <span class="label" style="color: #92400e; font-weight: 700;">💰 Falta juntar</span>
+                            <span class="value" style="color: #d97706; font-weight: 700; font-size: 15px;">${formatMoeda(investimento.faltante)}</span>
+                        </div>
+                        ${financiamentoFaltante ? `
+                        <div class="detail-row" style="background: #fef3c7; padding: 10px; margin: 8px -10px; border-radius: 6px;">
+                            <span class="label" style="font-weight: 600;">💡 Financiando o faltante:</span>
+                            <span class="value"></span>
+                        </div>
+                        <div class="detail-row">
+                            <span class="label" style="margin-left: 15px;">1ª parcela</span>
+                            <span class="value">${formatMoeda(financiamentoFaltante.primeiraParcela)}</span>
+                        </div>
+                        <div class="detail-row">
+                            <span class="label" style="margin-left: 15px;">Total a pagar</span>
+                            <span class="value">${formatMoeda(financiamentoFaltante.totalPago)}</span>
+                        </div>
+                        <div class="detail-row">
+                            <span class="label" style="margin-left: 15px;">Juros totais</span>
+                            <span class="value">${formatMoeda(financiamentoFaltante.totalJuros)}</span>
+                        </div>
+                        ` : ''}
+                        `}
+                        <div class="detail-row">
+                            <span class="label">Aporte mensal líquido</span>
+                            <span class="value">${formatMoeda(investimento.aporteEfetivo)}</span>
+                        </div>
+                        <div class="detail-row">
+                            <span class="label">Total aportado</span>
+                            <span class="value">${formatMoeda(investimento.totalAportado)}</span>
+                        </div>
+                        <div class="detail-row">
+                            <span class="label">Aluguel pago</span>
+                            <span class="value">${formatMoeda(investimento.totalAluguelPago)}</span>
+                        </div>
+                        <div class="detail-row">
+                            <span class="label">Rendimento bruto</span>
+                            <span class="value">${formatMoeda(investimento.rendimentoBruto)}</span>
+                        </div>
+                        <div class="detail-row">
+                            <span class="label">IR sobre rendimento</span>
+                            <span class="value">${formatMoeda(investimento.impostoDevido)}</span>
+                        </div>
+                        
+                        ${melhorOpcao === 'investimento' ? '<div class="winner-badge">✓ Melhor Opção</div>' : ''}
+                    </div>
+                </div>
+            `;
+
+            document.getElementById('results').innerHTML = html;
+
+            // Resumo adicional
+            const resumoHtml = `
+                <div class="highlight-box">
+                    <strong>💡 Análise em ${prazoCompra} anos:</strong><br><br>
+                    
+                    <strong>Financiamento:</strong> Você tem o imóvel desde o início e economiza ${formatMoeda(aluguel * mesAnalise)} em aluguel. 
+                    ${financiamento.parcelas[0].sobra > 0 
+                        ? `Como a parcela inicial (${formatMoeda(financiamento.primeiraParcela)}) é menor que seus R$ ${formatMoeda(aporteMensal)}, você investe a diferença (${formatMoeda(investimentoParaleloFinanc)} acumulados).`
+                        : `Sua parcela inicial consome o aporte mensal disponível.`
+                    }
+                    Após ${prazoCompra} anos, ainda deve ${formatMoeda(dividaRestante)} mas seu patrimônio total é ${formatMoeda(patrimonioFinanc)}.
+                    <br><br>
+                    
+                    <strong>Investimento:</strong> Você investe ${formatMoeda(investimento.aporteEfetivo)}/mês líquido (após pagar ${formatMoeda(aluguel)} de aluguel). 
+                    ${investimento.conseguiuComprar 
+                        ? `Em ${prazoCompra} anos você junta ${formatMoeda(investimento.saldoLiquido)} e compra o imóvel que estará valendo ${formatMoeda(investimento.valorImovelNoPrazo)}, ainda sobrando ${formatMoeda(investimento.sobra)}!`
+                        : `Em ${prazoCompra} anos você junta ${formatMoeda(investimento.saldoLiquido)}, mas o imóvel estará ${formatMoeda(investimento.valorImovelNoPrazo)}. Faltam ${formatMoeda(investimento.faltante)} - você poderia financiar essa diferença.`
+                    }
+                    <br><br>
+                    
+                    <strong>Resultado:</strong> ${melhorOpcao === 'investimento' ? 'Investir' : 'Financiar'} deixa você com ${formatMoeda(Math.abs(diferencaPatrimonio))} a mais de patrimônio em ${prazoCompra} anos.
+                </div>
+            `;
+
+            document.getElementById('resumoContent').innerHTML = resumoHtml;
+        }
+
+        // Atualizar rentabilidade baseado no tipo
+        document.getElementById('tipoInvestimento').addEventListener('change', function() {
+            const tipo = this.value;
+            const rentInput = document.getElementById('rentabilidade');
+            
+            if (tipo === 'cdb') {
+                rentInput.value = '12.65';
+            } else if (tipo === 'tesouro') {
+                rentInput.value = '12.15';
+            }
+        });
+
+        // Inicialização
+        window.addEventListener('load', function() {
+            // Aplicar máscara de moeda nos inputs
+            const inputsMoeda = document.querySelectorAll('.input-moeda');
+            inputsMoeda.forEach(input => {
+                aplicarMascaraMoeda(input);
+            });
+
+            // Aplicar formatação de porcentagem
+            const inputsDecimal = document.querySelectorAll('.input-decimal');
+            inputsDecimal.forEach(input => {
+                formatarInputPorcentagem(input);
+            });
+
+            // Calcular automaticamente quando houver mudanças
+            document.querySelectorAll('input, select').forEach(element => {
+                element.addEventListener('change', calcular);
+            });
+
+            // Calcular na inicialização
+            calcular();
+        });
+    </script>
+</body>
+</html>
